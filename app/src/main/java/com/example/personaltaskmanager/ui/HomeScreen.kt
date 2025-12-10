@@ -112,58 +112,58 @@ private fun HomeBody(
             .background(Color(0xFFF5F5F5))
     ) {
         // Header
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .wrapContentHeight(),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF2196F3)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-            shape = CardDefaults.outlinedShape // This implies 0dp corner radius
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp)
-            ) {
-                Text(
-                    text = "Task Manager",
-                    color = Color.White,
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "Manage your tasks efficiently",
-                    color = Color.White,
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-            }
-        }
+//        Card(
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .wrapContentHeight(),
+//            colors = CardDefaults.cardColors(containerColor = Color(0xFF2196F3)),
+//            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+//            shape = CardDefaults.outlinedShape
+//        ) {
+//            Column(
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .padding(20.dp)
+//            ) {
+//                Text(
+//                    text = "Task Manager",
+//                    color = Color.White,
+//                    fontSize = 28.sp,
+//                    fontWeight = FontWeight.Bold
+//                )
+//                Text(
+//                    text = "Manage your tasks efficiently",
+//                    color = Color.White,
+//                    fontSize = 14.sp,
+//                    modifier = Modifier.padding(top = 4.dp)
+//                )
+//            }
+//        }
 
         // Add Task Button
-        Button(
-            onClick = { /* Handle add task click */ },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(all = 16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2196F3)),
-            shape = CardDefaults.shape, // Equivalent to a rounded corner for MaterialButton
-            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp) // Reset elevation for backgroundTint effect
-        ) {
-            Icon(
-                painter =  painterResource(R.drawable.baseline_add_circle_24),
-                contentDescription = "Add Task",
-                tint = Color.White,
-                modifier = Modifier.size(24.dp) // Adjust icon size as needed
-            )
-            Text(
-                text = "Add New Task",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White,
-                modifier = Modifier.padding(start = 8.dp) // Spacing between icon and text
-            )
-        }
+//        Button(
+//            onClick = { /* Handle add task click */ },
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(all = 16.dp),
+//            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2196F3)),
+//            shape = CardDefaults.shape, // Equivalent to a rounded corner for MaterialButton
+//            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp) // Reset elevation for backgroundTint effect
+//        ) {
+//            Icon(
+//                painter =  painterResource(R.drawable.baseline_add_circle_24),
+//                contentDescription = "Add Task",
+//                tint = Color.White,
+//                modifier = Modifier.size(24.dp) // Adjust icon size as needed
+//            )
+//            Text(
+//                text = "Add New Task",
+//                fontSize = 16.sp,
+//                fontWeight = FontWeight.Bold,
+//                color = Color.White,
+//                modifier = Modifier.padding(start = 8.dp) // Spacing between icon and text
+//            )
+//        }
 
 
         Column(
