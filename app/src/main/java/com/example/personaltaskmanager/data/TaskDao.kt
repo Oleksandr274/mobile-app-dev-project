@@ -7,25 +7,22 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TaskDao {
     @Query("SELECT * FROM tasks ORDER by createdAt DESC")
-    fun getAllTasks(): LiveData<List<Task>>
-
+    fun getAllTasks(): Flow<List<Task>>
 
     @Query("SELECT * FROM tasks WHERE id = :taskId")
-    suspend fun getTaskById(taskId: Long): Task
+    fun getTask(taskId: Long): Flow<Task>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertTask(task: Task): Long
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(task: Task)
 
     @Update
-    suspend fun updateTask(task: Task)
+    suspend fun update(task: Task)
 
     @Delete
-    suspend fun deleteTask(task: Task)
-
-    @Query("DELETE FROM tasks WHERE id = :taskId")
-    suspend fun deleteTaskById(taskId:Long)
+    suspend fun delete(task: Task)
 }
