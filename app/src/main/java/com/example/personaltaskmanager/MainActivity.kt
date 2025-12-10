@@ -1,7 +1,6 @@
 package com.example.personaltaskmanager
 
 import android.os.Bundle
-import android.view.View
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -14,7 +13,7 @@ import com.example.personaltaskmanager.data.Task
 import com.example.personaltaskmanager.data.TaskDatabase
 import com.example.personaltaskmanager.databinding.ActivityMainBinding
 import com.example.personaltaskmanager.databinding.DialogTaskFormBinding
-import com.example.personaltaskmanager.repository.TaskRepository
+import com.example.personaltaskmanager.data.repository.TaskRepository
 import com.example.personaltaskmanager.ui.adapter.TaskAdapter
 import com.example.personaltaskmanager.viewmodel.TaskViewModel
 import com.example.personaltaskmanager.viewmodel.TaskViewModelFactory
@@ -97,18 +96,18 @@ class MainActivity : AppCompatActivity() {
 
     }
 
-    private fun observeTasks(){
-        viewModel.allTasks.observe(this){tasks ->
-            adapter.updateTasks(tasks)
-            if(tasks.isEmpty()){
-                binding.rvTasks.visibility = View.GONE
-                binding.emptyState.visibility = View.VISIBLE
-            }else{
-                binding.emptyState.visibility = View.GONE
-                binding.rvTasks.visibility = View.VISIBLE
-            }
-        }
-    }
+//    private fun observeTasks(){
+//        viewModel.allTasks.observe(this){tasks ->
+//            adapter.updateTasks(tasks)
+//            if(tasks.isEmpty()){
+//                binding.rvTasks.visibility = View.GONE
+//                binding.emptyState.visibility = View.VISIBLE
+//            }else{
+//                binding.emptyState.visibility = View.GONE
+//                binding.rvTasks.visibility = View.VISIBLE
+//            }
+//        }
+//    }
 
     private fun setupClickListeners(){
         binding.btnAddTask.setOnClickListener {
@@ -128,9 +127,9 @@ class MainActivity : AppCompatActivity() {
             dialogBinding.cbCompleted.isChecked = task.isCompleted
 
             when(task.priority){
-                0L -> dialogBinding.rbLow.isChecked = true
-                1L -> dialogBinding.rbMedium.isChecked = true
-                2L -> dialogBinding.rbHigh.isChecked = true
+                0 -> dialogBinding.rbLow.isChecked = true
+                1 -> dialogBinding.rbMedium.isChecked = true
+                2 -> dialogBinding.rbHigh.isChecked = true
             }
 
             dialogBinding.btnSave.text = "Update"
@@ -158,12 +157,12 @@ class MainActivity : AppCompatActivity() {
             val task = existingTask?.copy(
                 title = title,
                 description = description,
-                priority = priority.toLong(),
+                priority = priority,
                 isCompleted = isCompleted
             ) ?: Task(
                 title = title,
                 description = description,
-                priority = priority.toLong(),
+                priority = priority,
                 isCompleted = isCompleted
             )
 

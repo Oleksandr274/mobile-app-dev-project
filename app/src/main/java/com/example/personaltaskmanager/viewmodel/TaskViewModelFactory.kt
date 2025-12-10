@@ -2,7 +2,7 @@ package com.example.personaltaskmanager.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.personaltaskmanager.repository.TaskRepository
+import com.example.personaltaskmanager.data.repository.TaskRepository
 
 @Suppress("UNCHECKED_CAST")
 class TaskViewModelFactory(private val repository: TaskRepository): ViewModelProvider.Factory {

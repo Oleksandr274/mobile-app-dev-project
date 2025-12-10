@@ -3,11 +3,11 @@ package com.example.personaltaskmanager.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.personaltaskmanager.data.Task
-import com.example.personaltaskmanager.repository.TaskRepository
+import com.example.personaltaskmanager.data.repository.TaskRepository
 import kotlinx.coroutines.launch
 
 class TaskViewModel(private val repository: TaskRepository): ViewModel() {
-    val allTasks = repository.allTasks
+//    val allTasks = repository.allTasks
 
     fun insertTask(task: Task) = viewModelScope.launch {
         repository.insertTask(task)
@@ -21,10 +21,10 @@ class TaskViewModel(private val repository: TaskRepository): ViewModel() {
         repository.deleteTask(task)
     }
 
-    fun getTaskById(taskId: Long, onResult: (Task)->Unit) = viewModelScope.launch {
-        val task = repository.getTaskById(taskId)
-        onResult(task)
-    }
+//    fun getTaskById(taskId: Long, onResult: (Task)->Unit) = viewModelScope.launch {
+//        val task = repository.getTaskById(taskId)
+//        onResult(task)
+//    }
 
 
 }

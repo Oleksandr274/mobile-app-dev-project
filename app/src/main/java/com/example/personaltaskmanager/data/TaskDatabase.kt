@@ -14,14 +14,13 @@ abstract class TaskDatabase: RoomDatabase(){
         private var INSTANCE: TaskDatabase? = null
 
         fun getDatabase(context: Context): TaskDatabase{
+            // if the Instance is not null, return it, otherwise create a new database instance.
             return INSTANCE ?: synchronized(this){
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
+                Room.databaseBuilder(
+                    context,
                     TaskDatabase::class.java,
                     "task_database"
-                ).build()
-                INSTANCE = instance
-                instance
+                ).build().also {INSTANCE = it}
             }
         }
     }
