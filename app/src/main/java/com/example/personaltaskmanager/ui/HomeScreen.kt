@@ -18,23 +18,32 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.personaltaskmanager.R
+import com.example.personaltaskmanager.TaskManagerTopAppBar
 import com.example.personaltaskmanager.data.Task
 import com.example.personaltaskmanager.ui.navigation.NavigationDestination
 
@@ -46,21 +55,48 @@ object HomeDestination : NavigationDestination {
 /**
  * Entry route for Home screen
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
-    HomeBody(
-        taskList = listOf(
-            Task(1,"the title","description is here", 0, false),
-            Task(2,"the title2","description2 is here2", 2,true),
-            Task(3,"the title3","description2 is here3",2, false)
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
-        ),
-        onItemClick = { } ,
-        modifier = modifier.fillMaxSize(),
-//        contentPadding = innerPadding,
-    )
+    Scaffold (
+        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            TaskManagerTopAppBar(
+                title = stringResource(HomeDestination.titleRes),
+                canNavigateBack = false,
+                scrollBehavior = scrollBehavior
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { },
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = stringResource(R.string.item_entry_title)
+                )
+            }
+        },
+    ) { innerPadding ->
+        HomeBody(
+            taskList = listOf(
+                Task(1,"the title","description is here", 0, false),
+                Task(2,"the title2","description2 is here2", 2,true),
+                Task(3,"the title3","description2 is here3",2, false)
+
+            ),
+            onItemClick = { } ,
+            modifier = modifier.fillMaxSize(),
+            contentPadding = innerPadding,
+        )
+    }
+
 }
 
 @Composable
@@ -176,7 +212,6 @@ private fun TaskList(
     }
 }
 
-
 @Composable
 fun TaskCard(
     task: Task,
@@ -246,7 +281,7 @@ fun TaskCard(
                     Spacer(modifier = Modifier.width(8.dp))
 
                     Text(
-                        text = if(task.isCompleted) "Comleted" else "Pending",
+                        text = if(task.isCompleted) "Completed" else "Pending",
                         fontSize = 12.sp,
                         color = Color.White,
                         modifier = Modifier
