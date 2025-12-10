@@ -3,10 +3,10 @@ package com.example.personaltaskmanager.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.personaltaskmanager.data.Task
-import com.example.personaltaskmanager.data.repository.TaskRepository
+import com.example.personaltaskmanager.data.repository.TasksRepository
 import kotlinx.coroutines.launch
 
-class TaskViewModel(private val repository: TaskRepository): ViewModel() {
+class TaskViewModel(private val repository: TasksRepository): ViewModel() {
 //    val allTasks = repository.allTasks
 
     fun insertTask(task: Task) = viewModelScope.launch {

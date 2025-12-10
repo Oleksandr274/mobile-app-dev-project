@@ -4,7 +4,7 @@ import com.example.personaltaskmanager.data.Task
 import com.example.personaltaskmanager.data.TaskDao
 import kotlinx.coroutines.flow.Flow
 
-class TaskRepository (private val taskDao: TaskDao): ITaskRepository {
+class TasksRepository (private val taskDao: TaskDao): ITasksRepository {
     override fun getAllTasksStream(): Flow<List<Task>> = taskDao.getAllTasks()
 
     override fun getTaskStream(id: Long): Flow<Task?> = taskDao.getTask(id)

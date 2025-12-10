@@ -13,7 +13,7 @@ import com.example.personaltaskmanager.data.Task
 import com.example.personaltaskmanager.data.TaskDatabase
 import com.example.personaltaskmanager.databinding.ActivityMainBinding
 import com.example.personaltaskmanager.databinding.DialogTaskFormBinding
-import com.example.personaltaskmanager.data.repository.TaskRepository
+import com.example.personaltaskmanager.data.repository.TasksRepository
 import com.example.personaltaskmanager.ui.adapter.TaskAdapter
 import com.example.personaltaskmanager.viewmodel.TaskViewModel
 import com.example.personaltaskmanager.viewmodel.TaskViewModelFactory
@@ -63,7 +63,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupViewModel(){
         val database = TaskDatabase.getDatabase(this)
-        val repository = TaskRepository(database.taskDao())
+        val repository = TasksRepository(database.taskDao())
 
         val viewModelFactory = TaskViewModelFactory(repository)
         viewModel = ViewModelProvider(this, viewModelFactory)[TaskViewModel::class.java]

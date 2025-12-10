@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 /**
  * Repository that provides insert, update, delete, and retrieve of [Task] from a given data source.
  */
-interface ITaskRepository {
+interface ITasksRepository {
     /**
      * Retrieve all the tasks from the the given data source.
      */
