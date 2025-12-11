@@ -8,6 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.personaltaskmanager.ui.HomeDestination
 import com.example.personaltaskmanager.ui.HomeScreen
+import com.example.personaltaskmanager.ui.TaskEntryDestination
+import com.example.personaltaskmanager.ui.TaskEntryScreen
 
 /**
  * Provides Navigation graph for the application.
@@ -20,10 +22,16 @@ fun TaskManagerNavHost(
 ){
     NavHost(
         navController = navController, startDestination = HomeDestination.route, modifier = modifier
-    ) {
+    ){
         composable(route = HomeDestination.route) {
-            HomeScreen()
+            HomeScreen(
+                navigateToTaskEntry = { navController.navigate(TaskEntryDestination.route) }
+            )
+        }
+        composable(route = TaskEntryDestination.route) {
+            TaskEntryScreen(
+                navigateBack = { navController.popBackStack() },
+                onNavigateUp = { navController.navigateUp() })
         }
     }
-
 }
