@@ -87,9 +87,9 @@ fun HomeScreen(
     ) { innerPadding ->
         HomeBody(
             taskList = listOf(
-                Task(1,"the title","description is here", 0, false),
-                Task(2,"the title2","description2 is here2", 2,true),
-                Task(3,"the title3","description2 is here3",2, false)
+                Task(1,"the title","description is here", "Low", false),
+                Task(2,"the title2","description2 is here2", "High",true),
+                Task(3,"the title3","description2 is here3","Medium", false)
 
             ),
             onItemClick = { } ,
@@ -237,7 +237,7 @@ fun TaskCard(
                 modifier = Modifier
                     .width(4.dp)
                     .fillMaxHeight()
-                    .background(Color(task.getPriorityColor()))
+                    .background(Color.Blue)
                     .padding(end = 12.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
@@ -268,12 +268,12 @@ fun TaskCard(
                 ) {
 
                     Text(
-                        text = task.getPriorityText(),
+                        text = task.priority,
                         fontSize = 12.sp,
                         color = Color.White,
                         modifier = Modifier
                             .background(
-                                color = Color(task.getPriorityColor()),
+                                color = Color.Green,
                                 shape = RoundedCornerShape(4.dp)
                             )
                             .padding(horizontal = 8.dp, vertical = 4.dp)

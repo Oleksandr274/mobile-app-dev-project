@@ -8,22 +8,7 @@ data class Task(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val title: String,
     val description: String,
-    val priority: Int = 0, // 0:low, 1:medium, 2:high
+    val priority: String = "Low", //default priority is Low
     val isCompleted: Boolean = false,
     val createdAt: Long = Date().time
-){
-    fun getPriorityColor(): Long {
-        return when(priority) {
-            2 -> 0xFFFF5252 // red for high
-            1 -> 0xFFFFB74D // orange for medium
-            else -> 0xFF4CAF50 //green for low
-        }
-    }
-    fun getPriorityText(): String {
-        return when (priority) {
-            2 -> "High"
-            1 -> "Medium"
-            else -> "Low"
-        }
-    }
-}
+)

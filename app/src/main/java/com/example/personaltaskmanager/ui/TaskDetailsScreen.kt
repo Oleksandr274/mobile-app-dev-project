@@ -108,7 +108,7 @@ private fun TaskDetailsBody(
         var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
 
         TaskDetails(
-            task = Task(4,"The 4th task title", "My short description of the task", 1, false),
+            task = Task(4,"The 4th task title", "My short description of the task", "medium", false),
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -171,7 +171,7 @@ fun TaskDetails(
             )
             TaskDetailsRow(
                 labelResID = R.string.task_priority,
-                taskDetail = task.getPriorityText(),
+                taskDetail = task.priority,
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(
                         id = R.dimen

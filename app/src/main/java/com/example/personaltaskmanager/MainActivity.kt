@@ -16,7 +16,7 @@ import com.example.personaltaskmanager.data.TaskDatabase
 import com.example.personaltaskmanager.databinding.ActivityMainBinding
 import com.example.personaltaskmanager.databinding.DialogTaskFormBinding
 import com.example.personaltaskmanager.data.repository.TasksRepository
-import com.example.personaltaskmanager.ui.adapter.TaskAdapter
+
 import com.example.personaltaskmanager.viewmodel.TaskViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -49,7 +49,6 @@ import com.example.personaltaskmanager.ui.TaskEntryScreen
 class MainActivity : ComponentActivity() {
 
     private lateinit var viewModel: TaskViewModel
-    private lateinit var adapter: TaskAdapter
     private lateinit var binding: ActivityMainBinding
 
 

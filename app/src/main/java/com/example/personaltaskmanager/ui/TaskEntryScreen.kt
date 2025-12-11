@@ -1,5 +1,7 @@
 package com.example.personaltaskmanager.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -194,15 +196,16 @@ fun TaskInputForm(
                     Modifier
                         .weight(1f)
                         .selectable(
-                            selected = (text == taskDetails.priority.toString()),
-                            onClick = { }
+                            selected = (text == taskDetails.priority),
+                            onClick = {onValueChange(taskDetails.copy(priority = text))}
                         )
-                        .padding(horizontal = 4.dp),
+                        .padding(horizontal = 4.dp)
+                        .background(color = Color.Cyan),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(
-                        selected = (text == taskDetails.priority.toString()),
-                        onClick = {},
+                        selected = (text == taskDetails.priority),
+                        onClick = null,
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(

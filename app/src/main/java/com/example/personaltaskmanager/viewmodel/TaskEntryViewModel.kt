@@ -61,7 +61,7 @@ data class TaskDetails(
     val id: Long = 0,
     val title: String = "",
     val description: String = "",
-    val priority: Int = 0,
+    val priority: String = "Low",
     val isCompleted: Boolean = false,
     val createdAt: Long = Date().time
 )
