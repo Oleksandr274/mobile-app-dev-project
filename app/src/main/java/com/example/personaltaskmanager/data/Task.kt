@@ -26,6 +26,4 @@ data class Task(
             else -> "Low"
         }
     }
-
-
 }

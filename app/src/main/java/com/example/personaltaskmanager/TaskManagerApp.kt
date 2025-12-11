@@ -1,6 +1,5 @@
 package com.example.personaltaskmanager
 
-import android.R
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.Icons.Filled
 import androidx.compose.material.icons.automirrored.filled.ArrowBack

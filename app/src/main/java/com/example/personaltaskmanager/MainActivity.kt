@@ -18,8 +18,6 @@ import com.example.personaltaskmanager.databinding.DialogTaskFormBinding
 import com.example.personaltaskmanager.data.repository.TasksRepository
 import com.example.personaltaskmanager.ui.adapter.TaskAdapter
 import com.example.personaltaskmanager.viewmodel.TaskViewModel
-import com.example.personaltaskmanager.viewmodel.TaskViewModelFactory
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,8 +42,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.personaltaskmanager.ui.TaskDetailsScreen
-import com.example.personaltaskmanager.ui.TaskEditScreen
+import com.example.personaltaskmanager.ui.TaskEntryScreen
+
+
 
 class MainActivity : ComponentActivity() {
 
@@ -62,10 +61,7 @@ class MainActivity : ComponentActivity() {
             Surface(
                 modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background
             ) {
-                TaskEditScreen(
-                    onNavigateUp = {},
-                    navigateBack = { }
-                )
+                TaskManagerApp()
             }
 //        binding = ActivityMainBinding.inflate(layoutInflater)
 //        setContentView(binding.root)

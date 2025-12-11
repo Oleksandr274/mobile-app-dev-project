@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,9 +45,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.personaltaskmanager.R
 import com.example.personaltaskmanager.TaskManagerTopAppBar
 import com.example.personaltaskmanager.ui.navigation.NavigationDestination
+import com.example.personaltaskmanager.viewmodel.AppViewModelProvider
+import com.example.personaltaskmanager.viewmodel.TaskDetails
+import com.example.personaltaskmanager.viewmodel.TaskEntryViewModel
+import com.example.personaltaskmanager.viewmodel.TaskUiState
 import kotlinx.coroutines.launch
-import java.util.Currency
-import java.util.Locale
 import kotlin.collections.listOf
 
 object TaskEntryDestination : NavigationDestination {
@@ -60,7 +63,10 @@ fun TaskEntryScreen(
     navigateBack: () -> Unit,
     onNavigateUp: () -> Unit,
     canNavigateBack: Boolean = true,
+    viewModel: TaskEntryViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
+    val coroutineScope = rememberCoroutineScope()
+
     Scaffold(
         topBar = {
             TaskManagerTopAppBar(
@@ -71,10 +77,13 @@ fun TaskEntryScreen(
         }
     ) { innerPadding ->
         TaskEntryBody(
-
-            onItemValueChange = {},
+            taskUiState = viewModel.taskUiState,
+            onItemValueChange = viewModel::updateUiState,
             onSaveClick = {
-
+                coroutineScope.launch {
+                    viewModel.saveTask()
+                    navigateBack()
+                }
             },
             modifier = Modifier
                 .padding(
@@ -90,7 +99,8 @@ fun TaskEntryScreen(
 
 @Composable
 fun TaskEntryBody(
-    onItemValueChange: () -> Unit,
+    taskUiState: TaskUiState,
+    onItemValueChange: (TaskDetails) -> Unit,
     onSaveClick: () -> Unit,
     modifier: Modifier = Modifier
 ){
@@ -99,12 +109,13 @@ fun TaskEntryBody(
         modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium))
     ) {
         TaskInputForm(
+            taskDetails = taskUiState.taskDetails,
             onValueChange = onItemValueChange,
             modifier = Modifier.fillMaxWidth()
         )
         Button(
             onClick = onSaveClick,
-            enabled = true,
+            enabled = taskUiState.isEntryValid,
             shape = MaterialTheme.shapes.small,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -116,13 +127,12 @@ fun TaskEntryBody(
 
 @Composable
 fun TaskInputForm(
+    taskDetails: TaskDetails,
     modifier: Modifier = Modifier,
-    onValueChange: () -> Unit = {},
-    enabled: Boolean = true
+    onValueChange: (TaskDetails) -> Unit = {},
+    enabled: Boolean = true,
 ) {
     val priorityOptions = listOf("Low", "Medium", "High")
-    var selectedPriority by remember { mutableStateOf(priorityOptions[0]) }
-    var isCompleted by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier,
@@ -130,8 +140,8 @@ fun TaskInputForm(
     ) {
         // Title Input
         OutlinedTextField(
-            value = "your value here",
-            onValueChange = {  },
+            value = taskDetails.title,
+            onValueChange = { onValueChange(taskDetails.copy(title = it)) },
             label = { Text(stringResource(R.string.task_title_req)) },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -145,8 +155,8 @@ fun TaskInputForm(
         )
         // Description Input
         OutlinedTextField(
-            value = "the price",
-            onValueChange = {  },
+            value = taskDetails.description,
+            onValueChange = { onValueChange(taskDetails.copy(description = it)) },
             label = { Text(stringResource(R.string.task_description_req)) },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -184,15 +194,15 @@ fun TaskInputForm(
                     Modifier
                         .weight(1f)
                         .selectable(
-                            selected = (text == selectedPriority),
-                            onClick = { selectedPriority = text }
+                            selected = (text == taskDetails.priority.toString()),
+                            onClick = { }
                         )
                         .padding(horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(
-                        selected = (text == selectedPriority),
-                        onClick = null
+                        selected = (text == taskDetails.priority.toString()),
+                        onClick = {},
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
@@ -210,11 +220,11 @@ fun TaskInputForm(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Checkbox(
-                checked = isCompleted,
-                onCheckedChange = { isCompleted = it }
+                checked = taskDetails.isCompleted,
+                onCheckedChange = { onValueChange(taskDetails.copy(isCompleted = it)) }
             )
             Text(
-                text = "Mark as completed",
+                text = stringResource(R.string.task_completed_req),
                 fontSize = 16.sp,
                 color = Color.Black,
                 modifier = Modifier.padding(start = 8.dp)
@@ -235,7 +245,7 @@ fun TaskInputForm(
                     containerColor = Color.Transparent,
                     contentColor = Color(0xFF2196F3)
                 ),
-                shape = MaterialTheme.shapes.medium // Equivalent to cornerRadius
+                shape = MaterialTheme.shapes.medium
             ) {
                 Text("Cancel")
             }
@@ -249,7 +259,7 @@ fun TaskInputForm(
                     containerColor = Color(0xFF2196F3),
                     contentColor = Color.White
                 ),
-                shape = MaterialTheme.shapes.medium // Equivalent to cornerRadius
+                shape = MaterialTheme.shapes.medium
             ) {
                 Text("Save")
             }
