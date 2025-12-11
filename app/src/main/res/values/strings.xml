@@ -3,9 +3,9 @@
     <string name="attention">Attention</string>
     <string name="back_button">Back</string>
     <string name="delete">Delete</string>
+    <string name="save_action">Save</string>
     <string name="delete_question">Are you sure you want to delete the task?</string>
     <string name="task_entry_title">Add Task</string>
-    <string name="save_action">Save</string>
     <string name="edit_task_title">Edit Task</string>
     <string name="task_title_req">Task Title*</string>
     <string name="task">Task</string>

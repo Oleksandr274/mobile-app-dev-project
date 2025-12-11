@@ -45,6 +45,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.personaltaskmanager.ui.TaskDetailsScreen
+import com.example.personaltaskmanager.ui.TaskEditScreen
 
 class MainActivity : ComponentActivity() {
 
@@ -61,8 +62,8 @@ class MainActivity : ComponentActivity() {
             Surface(
                 modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background
             ) {
-                TaskDetailsScreen(
-                    navigateToEditTask = {},
+                TaskEditScreen(
+                    onNavigateUp = {},
                     navigateBack = { }
                 )
             }
