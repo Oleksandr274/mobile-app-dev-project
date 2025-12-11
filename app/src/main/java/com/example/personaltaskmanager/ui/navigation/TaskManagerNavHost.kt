@@ -4,10 +4,14 @@ package com.example.personaltaskmanager.ui.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.example.personaltaskmanager.ui.HomeDestination
 import com.example.personaltaskmanager.ui.HomeScreen
+import com.example.personaltaskmanager.ui.TaskDetailsDestination
+import com.example.personaltaskmanager.ui.TaskDetailsScreen
 import com.example.personaltaskmanager.ui.TaskEntryDestination
 import com.example.personaltaskmanager.ui.TaskEntryScreen
 
@@ -32,6 +36,17 @@ fun TaskManagerNavHost(
             TaskEntryScreen(
                 navigateBack = { navController.popBackStack() },
                 onNavigateUp = { navController.navigateUp() })
+        }
+        composable(
+//            route = TaskDetailsDestination.routeWithArgs,
+//            arguments = listOf(navArgument(TaskDetailsDestination.taskIdArg) {
+//                type = NavType.IntType
+//            })
+            route = TaskDetailsDestination.route
+        ) {
+            TaskDetailsScreen(
+                navigateToEditTask = {},
+                navigateBack = { navController.navigateUp() })
         }
     }
 }
