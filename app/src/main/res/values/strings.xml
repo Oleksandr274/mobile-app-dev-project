@@ -4,7 +4,7 @@
     <string name="task_entry_title">Add Task</string>
     <string name="save_action">Save</string>
     <string name="task_title_req">Task Title*</string>
-    <string name="task_description_req">Task Description*</string>
+    <string name="task_description_req">Task Description</string>
     <string name="task_quantity_req">Task Quantity*</string>
     <string name="required_fields">*required fields</string>
     <string name="task_priority">Priority</string>

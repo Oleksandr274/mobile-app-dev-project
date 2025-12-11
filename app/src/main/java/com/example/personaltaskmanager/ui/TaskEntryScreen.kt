@@ -138,7 +138,7 @@ fun TaskInputForm(
                 unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                 disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
             ),
-            modifier = Modifier.fillMaxWidth().padding(dimensionResource(R.dimen.padding_medium)),
+            modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.medium,
             enabled = enabled,
             singleLine = true
@@ -156,11 +156,10 @@ fun TaskInputForm(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
             maxLines = 5,
             shape = MaterialTheme.shapes.medium,
-            leadingIcon = { Text(Currency.getInstance(Locale.getDefault()).symbol) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp)
                 .padding(bottom = 16.dp),
             enabled = enabled,
-            singleLine = true
+            singleLine = false
         )
         // Priority Selection
         Text(
@@ -256,11 +255,11 @@ fun TaskInputForm(
             }
         }
 
-        if (enabled) {
-            Text(
-                text = stringResource(R.string.required_fields),
-                modifier = Modifier.padding(start = dimensionResource(id = R.dimen.padding_medium))
-            )
-        }
+//        if (enabled) {
+//            Text(
+//                text = stringResource(R.string.required_fields),
+//                modifier = Modifier.padding(start = dimensionResource(id = R.dimen.padding_medium))
+//            )
+//        }
     }
 }
