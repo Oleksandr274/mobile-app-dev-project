@@ -32,6 +32,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -42,10 +44,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.personaltaskmanager.R
 import com.example.personaltaskmanager.TaskManagerTopAppBar
 import com.example.personaltaskmanager.data.Task
 import com.example.personaltaskmanager.ui.navigation.NavigationDestination
+import com.example.personaltaskmanager.viewmodel.AppViewModelProvider
+import com.example.personaltaskmanager.viewmodel.HomeViewModel
 
 object HomeDestination : NavigationDestination {
     override val route = "home"
@@ -60,8 +65,10 @@ object HomeDestination : NavigationDestination {
 fun HomeScreen(
     navigateToTaskEntry: () -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val homeUiState by viewModel.homeUiState.collectAsState()
 
     Scaffold (
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -86,12 +93,7 @@ fun HomeScreen(
         },
     ) { innerPadding ->
         HomeBody(
-            taskList = listOf(
-                Task(1,"the title","description is here", "Low", false),
-                Task(2,"the title2","description2 is here2", "High",true),
-                Task(3,"the title3","description2 is here3","Medium", false)
-
-            ),
+            taskList = homeUiState.taskList,
             onItemClick = { } ,
             modifier = modifier.fillMaxSize(),
             contentPadding = innerPadding,
@@ -110,63 +112,8 @@ private fun HomeBody(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF5F5F5))
+            .background(Color(0xFFFF8787))
     ) {
-        // Header
-//        Card(
-//            modifier = Modifier
-//                .fillMaxWidth()
-//                .wrapContentHeight(),
-//            colors = CardDefaults.cardColors(containerColor = Color(0xFF2196F3)),
-//            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-//            shape = CardDefaults.outlinedShape
-//        ) {
-//            Column(
-//                modifier = Modifier
-//                    .fillMaxWidth()
-//                    .padding(20.dp)
-//            ) {
-//                Text(
-//                    text = "Task Manager",
-//                    color = Color.White,
-//                    fontSize = 28.sp,
-//                    fontWeight = FontWeight.Bold
-//                )
-//                Text(
-//                    text = "Manage your tasks efficiently",
-//                    color = Color.White,
-//                    fontSize = 14.sp,
-//                    modifier = Modifier.padding(top = 4.dp)
-//                )
-//            }
-//        }
-
-        // Add Task Button
-//        Button(
-//            onClick = { /* Handle add task click */ },
-//            modifier = Modifier
-//                .fillMaxWidth()
-//                .padding(all = 16.dp),
-//            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2196F3)),
-//            shape = CardDefaults.shape, // Equivalent to a rounded corner for MaterialButton
-//            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp) // Reset elevation for backgroundTint effect
-//        ) {
-//            Icon(
-//                painter =  painterResource(R.drawable.baseline_add_circle_24),
-//                contentDescription = "Add Task",
-//                tint = Color.White,
-//                modifier = Modifier.size(24.dp) // Adjust icon size as needed
-//            )
-//            Text(
-//                text = "Add New Task",
-//                fontSize = 16.sp,
-//                fontWeight = FontWeight.Bold,
-//                color = Color.White,
-//                modifier = Modifier.padding(start = 8.dp) // Spacing between icon and text
-//            )
-//        }
-
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -175,7 +122,7 @@ private fun HomeBody(
         ) {
             if(taskList.isEmpty()){
                 Text(
-                    text = "No tasks. Tap + to add",
+                    text = stringResource(R.string.no_task_description),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(contentPadding)
@@ -282,7 +229,7 @@ fun TaskCard(
                     Spacer(modifier = Modifier.width(8.dp))
 
                     Text(
-                        text = if(task.isCompleted) "Completed" else "Pending",
+                        text = if(task.isCompleted) "Completed" else "To Do" ,
                         fontSize = 12.sp,
                         color = Color.White,
                         modifier = Modifier

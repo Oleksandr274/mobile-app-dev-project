@@ -12,6 +12,10 @@ import com.example.personaltaskmanager.TaskManagerApplication
  */
 object AppViewModelProvider {
     val Factory = viewModelFactory {
+        // Initializer for HomeViewModel
+        initializer {
+            HomeViewModel(taskManagerApplication().container.tasksRepository)
+        }
         // Initializer for TaskEntryViewModel
         initializer {
             TaskEntryViewModel(
