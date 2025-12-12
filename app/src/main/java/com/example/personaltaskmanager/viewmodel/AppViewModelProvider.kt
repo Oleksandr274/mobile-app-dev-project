@@ -2,6 +2,7 @@ package com.example.personaltaskmanager.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -16,6 +17,15 @@ object AppViewModelProvider {
         initializer {
             HomeViewModel(taskManagerApplication().container.tasksRepository)
         }
+
+        // Initializer for TaskDetailsViewModel
+        initializer {
+            TaskDetailsViewModel(
+                this.createSavedStateHandle(),
+                taskManagerApplication().container.tasksRepository
+            )
+        }
+
         // Initializer for TaskEntryViewModel
         initializer {
             TaskEntryViewModel(

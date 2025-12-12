@@ -59,6 +59,7 @@ object HomeDestination : NavigationDestination {
 @Composable
 fun HomeScreen(
     navigateToTaskEntry: () -> Unit,
+    navigateToTaskUpdate: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
@@ -91,7 +92,7 @@ fun HomeScreen(
     ) { innerPadding ->
         HomeBody(
             taskList = homeUiState.taskList,
-            onItemClick = { } ,
+            onTaskClick = navigateToTaskUpdate ,
             modifier = modifier.fillMaxSize(),
             contentPadding = innerPadding,
         )
@@ -102,7 +103,7 @@ fun HomeScreen(
 @Composable
 private fun HomeBody(
     taskList: List<Task>,
-    onItemClick: (Long) -> Unit,
+    onTaskClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
 ){
@@ -127,7 +128,7 @@ private fun HomeBody(
             } else {
                 TaskList(
                     taskList = taskList,
-                    onItemClick = {onItemClick(it.id)},
+                    onTaskClick = { onTaskClick(it.id) },
                     contentPadding = contentPadding
                 )
             }
@@ -139,7 +140,7 @@ private fun HomeBody(
 @Composable
 private fun TaskList(
     taskList: List<Task>,
-    onItemClick: (Task) -> Unit,
+    onTaskClick: (Task) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier
 ) {
@@ -152,7 +153,7 @@ private fun TaskList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(id = R.dimen.padding_small))
-                    .clickable { onItemClick(task) })
+                    .clickable { onTaskClick(task) })
         }
     }
 }

@@ -42,22 +42,30 @@ import com.example.personaltaskmanager.R
 import com.example.personaltaskmanager.TaskManagerTopAppBar
 import com.example.personaltaskmanager.data.Task
 import com.example.personaltaskmanager.ui.navigation.NavigationDestination
+import com.example.personaltaskmanager.viewmodel.AppViewModelProvider
+import com.example.personaltaskmanager.viewmodel.TaskDetailsUiState
+import com.example.personaltaskmanager.viewmodel.TaskDetailsViewModel
+import com.example.personaltaskmanager.viewmodel.toTask
 import kotlinx.coroutines.launch
 
 object TaskDetailsDestination : NavigationDestination {
     override val route = "task_details"
     override val titleRes = R.string.task_details_title
-//    const val taskIdArg = "taskId"
-//    val routeWithArgs = "$route/{${taskIdArg}}"
+    const val taskIdArg = "taskId"
+    val routeWithArgs = "$route/{${taskIdArg}}"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskDetailsScreen(
-    navigateToEditTask: (Int) -> Unit,
+    navigateToEditTask: (Long) -> Unit,
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: TaskDetailsViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
+    val uiState = viewModel.uiState.collectAsState()
+    val coroutineScope = rememberCoroutineScope()
+
     Scaffold(
         topBar = {
             TaskManagerTopAppBar(
@@ -81,9 +89,12 @@ fun TaskDetailsScreen(
         }, modifier = modifier
     ) { innerPadding ->
         TaskDetailsBody(
-
+            taskUiState = uiState.value,
             onDelete = {
-
+                coroutineScope.launch {
+                    viewModel.deleteTask()
+//                    navigateBack()
+                }
             },
             modifier = Modifier
                 .padding(
@@ -98,6 +109,7 @@ fun TaskDetailsScreen(
 
 @Composable
 private fun TaskDetailsBody(
+    taskUiState: TaskDetailsUiState,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -108,7 +120,7 @@ private fun TaskDetailsBody(
         var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
 
         TaskDetails(
-            task = Task(4,"The 4th task title", "My short description of the task", "medium", false),
+            task = taskUiState.taskDetails.toTask(),
             modifier = Modifier.fillMaxWidth()
         )
 

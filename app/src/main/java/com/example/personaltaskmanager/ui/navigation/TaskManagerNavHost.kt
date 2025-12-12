@@ -12,6 +12,7 @@ import com.example.personaltaskmanager.ui.HomeDestination
 import com.example.personaltaskmanager.ui.HomeScreen
 import com.example.personaltaskmanager.ui.TaskDetailsDestination
 import com.example.personaltaskmanager.ui.TaskDetailsScreen
+import com.example.personaltaskmanager.ui.TaskEditDestination
 import com.example.personaltaskmanager.ui.TaskEntryDestination
 import com.example.personaltaskmanager.ui.TaskEntryScreen
 
@@ -29,7 +30,10 @@ fun TaskManagerNavHost(
     ){
         composable(route = HomeDestination.route) {
             HomeScreen(
-                navigateToTaskEntry = { navController.navigate(TaskEntryDestination.route) }
+                navigateToTaskEntry = { navController.navigate(TaskEntryDestination.route) },
+                navigateToTaskUpdate = {
+                    navController.navigate("${TaskDetailsDestination.route}/${it}")
+                }
             )
         }
         composable(route = TaskEntryDestination.route) {
@@ -38,14 +42,15 @@ fun TaskManagerNavHost(
                 onNavigateUp = { navController.navigateUp() })
         }
         composable(
-//            route = TaskDetailsDestination.routeWithArgs,
-//            arguments = listOf(navArgument(TaskDetailsDestination.taskIdArg) {
-//                type = NavType.IntType
-//            })
-            route = TaskDetailsDestination.route
+            route = TaskDetailsDestination.routeWithArgs,
+            arguments = listOf(navArgument(TaskDetailsDestination.taskIdArg) {
+                type = NavType.IntType
+            })
         ) {
             TaskDetailsScreen(
-                navigateToEditTask = {},
+                navigateToEditTask = {
+                    navController.navigate("${TaskEditDestination.route}/$it")
+                },
                 navigateBack = { navController.navigateUp() })
         }
     }
