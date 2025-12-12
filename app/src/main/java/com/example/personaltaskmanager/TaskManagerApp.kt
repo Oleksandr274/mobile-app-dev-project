@@ -1,5 +1,6 @@
 package com.example.personaltaskmanager
 
+import android.content.Intent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.Icons.Filled
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -18,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.personaltaskmanager.R.string
+import com.example.personaltaskmanager.services.ShakeDetectionSensorService
 import com.example.personaltaskmanager.ui.navigation.TaskManagerNavHost
 
 /**
