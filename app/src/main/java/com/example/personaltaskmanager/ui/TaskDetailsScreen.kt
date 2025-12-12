@@ -47,6 +47,7 @@ import com.example.personaltaskmanager.viewmodel.TaskDetailsUiState
 import com.example.personaltaskmanager.viewmodel.TaskDetailsViewModel
 import com.example.personaltaskmanager.viewmodel.toTask
 import kotlinx.coroutines.launch
+import java.util.Date
 
 object TaskDetailsDestination : NavigationDestination {
     override val route = "task_details"
@@ -93,7 +94,7 @@ fun TaskDetailsScreen(
             onDelete = {
                 coroutineScope.launch {
                     viewModel.deleteTask()
-//                    navigateBack()
+                    navigateBack()
                 }
             },
             modifier = Modifier
@@ -184,6 +185,16 @@ fun TaskDetails(
             TaskDetailsRow(
                 labelResID = R.string.task_priority,
                 taskDetail = task.priority,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(
+                        id = R.dimen
+                            .padding_medium
+                    )
+                )
+            )
+            TaskDetailsRow(
+                labelResID = R.string.task_created_at,
+                taskDetail = Date(task.createdAt).toString(),
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(
                         id = R.dimen
