@@ -32,6 +32,14 @@ object AppViewModelProvider {
                 taskManagerApplication().container.tasksRepository
             )
         }
+
+        // Initializer for ItemEditViewModel
+        initializer {
+            TaskEditViewModel(
+                this.createSavedStateHandle(),
+                taskManagerApplication().container.tasksRepository
+            )
+        }
     }
 }
 

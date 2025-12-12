@@ -13,6 +13,7 @@ import com.example.personaltaskmanager.ui.HomeScreen
 import com.example.personaltaskmanager.ui.TaskDetailsDestination
 import com.example.personaltaskmanager.ui.TaskDetailsScreen
 import com.example.personaltaskmanager.ui.TaskEditDestination
+import com.example.personaltaskmanager.ui.TaskEditScreen
 import com.example.personaltaskmanager.ui.TaskEntryDestination
 import com.example.personaltaskmanager.ui.TaskEntryScreen
 
@@ -41,6 +42,7 @@ fun TaskManagerNavHost(
                 navigateBack = { navController.popBackStack() },
                 onNavigateUp = { navController.navigateUp() })
         }
+
         composable(
             route = TaskDetailsDestination.routeWithArgs,
             arguments = listOf(navArgument(TaskDetailsDestination.taskIdArg) {
@@ -52,6 +54,15 @@ fun TaskManagerNavHost(
                     navController.navigate("${TaskEditDestination.route}/$it")
                 },
                 navigateBack = { navController.navigateUp() })
+        }
+        composable(
+            route = TaskEditDestination.routeWithArgs,
+            arguments = listOf(navArgument(TaskEditDestination.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            TaskEditScreen(navigateBack = { navController.popBackStack() },
+                onNavigateUp = { navController.navigateUp() })
         }
     }
 }
