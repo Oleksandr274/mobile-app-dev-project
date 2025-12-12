@@ -1,7 +1,6 @@
 package com.example.personaltaskmanager.ui.navigation
 
 
-import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -9,7 +8,6 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.example.personaltaskmanager.services.ShakeDetectionSensorService
 import com.example.personaltaskmanager.ui.HomeDestination
 import com.example.personaltaskmanager.ui.HomeScreen
 import com.example.personaltaskmanager.ui.TaskDetailsDestination
