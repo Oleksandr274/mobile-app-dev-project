@@ -182,7 +182,11 @@ fun TaskCard(
                 modifier = Modifier
                     .width(4.dp)
                     .fillMaxHeight()
-                    .background(Color.Blue)
+                    .background(Color(when(task.priority) {
+                        "High" -> 0xFFFF5252
+                        "Medium" -> 0xFFFFB74D
+                        else -> 0xFF4CAF50})
+                    )
                     .padding(end = 12.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
@@ -217,8 +221,10 @@ fun TaskCard(
                         fontSize = 12.sp,
                         color = Color.White,
                         modifier = Modifier
-                            .background(
-                                color = Color.Green,
+                            .background(Color(when(task.priority) {
+                                                    "High" -> 0xFFFF5252
+                                                    "Medium" -> 0xFFFFB74D
+                                                    else -> 0xFF4CAF50}),
                                 shape = RoundedCornerShape(4.dp)
                             )
                             .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -232,7 +238,7 @@ fun TaskCard(
                         color = Color.White,
                         modifier = Modifier
                             .background(
-                                color = Color.Blue,
+                                color = if(task.isCompleted) Color(0xFF2D6C2F) else Color(0xFF6B6B6B) ,
                                 shape = RoundedCornerShape(4.dp)
                             )
                             .padding(horizontal = 8.dp, vertical = 4.dp)

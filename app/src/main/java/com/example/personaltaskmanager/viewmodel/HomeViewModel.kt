@@ -1,5 +1,6 @@
 package com.example.personaltaskmanager.viewmodel
 
+import androidx.compose.foundation.MutatePriority
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.personaltaskmanager.data.Task
@@ -27,9 +28,12 @@ class HomeViewModel(tasksRepository: ITasksRepository) : ViewModel() {
                 initialValue = HomeUiState()
             )
 
+
 }
 
 /**
  * Ui State for HomeScreen
  */
 data class HomeUiState(val taskList: List<Task> = listOf())
+
+
