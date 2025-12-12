@@ -56,6 +56,7 @@ fun TaskEditScreen(
                     navigateBack()
                 }
             },
+            onCancelClick = navigateBack,
             modifier = Modifier
                 .padding(
                     start = innerPadding.calculateStartPadding(LocalLayoutDirection.current),

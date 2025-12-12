@@ -87,6 +87,7 @@ fun TaskEntryScreen(
                     navigateBack()
                 }
             },
+            onCancelClick = navigateBack,
             modifier = Modifier
                 .padding(
                     start = innerPadding.calculateStartPadding(LocalLayoutDirection.current),
@@ -104,6 +105,7 @@ fun TaskEntryBody(
     taskUiState: TaskUiState,
     onItemValueChange: (TaskDetails) -> Unit,
     onSaveClick: () -> Unit,
+    onCancelClick: () -> Unit,
     modifier: Modifier = Modifier
 ){
     Column(
@@ -115,13 +117,43 @@ fun TaskEntryBody(
             onValueChange = onItemValueChange,
             modifier = Modifier.fillMaxWidth()
         )
-        Button(
-            onClick = onSaveClick,
-            enabled = taskUiState.isEntryValid,
-            shape = MaterialTheme.shapes.small,
-            modifier = Modifier.fillMaxWidth()
+        // Buttons
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            Text(stringResource(R.string.save_action))
+            //Cancel btn
+            Button(
+                onClick = onCancelClick,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 8.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF2196F3),
+                    contentColor = Color.White
+                ),
+                shape = MaterialTheme.shapes.small
+            ) {
+                Text(stringResource(R.string.cancel_action))
+            }
+
+            Spacer(Modifier.width(10.dp))
+
+            //Save btn
+            Button(
+                onClick = onSaveClick,
+                enabled = taskUiState.isEntryValid,
+                shape = MaterialTheme.shapes.small,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF2196F3),
+                    contentColor = Color.White
+                )
+            ) {
+                Text(stringResource(R.string.save_action))
+            }
         }
     }
 }
@@ -173,6 +205,7 @@ fun TaskInputForm(
             enabled = enabled,
             singleLine = false
         )
+
         // Priority Selection
         Text(
             text = stringResource(R.string.task_priority),
@@ -187,7 +220,7 @@ fun TaskInputForm(
             modifier = Modifier
                 .fillMaxWidth()
                 .selectableGroup()
-                .padding(bottom = 20.dp),
+                .padding(bottom = 15.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -199,8 +232,7 @@ fun TaskInputForm(
                             selected = (text == taskDetails.priority),
                             onClick = {onValueChange(taskDetails.copy(priority = text))}
                         )
-                        .padding(horizontal = 4.dp)
-                        .background(color = Color.Cyan),
+                        .padding(horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(
@@ -219,7 +251,7 @@ fun TaskInputForm(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 20.dp),
+                .padding(bottom = 15.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Checkbox(
@@ -230,49 +262,9 @@ fun TaskInputForm(
                 text = stringResource(R.string.task_completed_req),
                 fontSize = 16.sp,
                 color = Color.Black,
-                modifier = Modifier.padding(start = 8.dp)
+                modifier = Modifier.padding(start = 4.dp)
             )
         }
 
-        // Buttons
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            Button(
-                onClick = { /* Handle Cancel */ },
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(end = 8.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = Color(0xFF2196F3)
-                ),
-                shape = MaterialTheme.shapes.medium
-            ) {
-                Text("Cancel")
-            }
-
-            Button(
-                onClick = { /* Handle Save */ },
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 8.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF2196F3),
-                    contentColor = Color.White
-                ),
-                shape = MaterialTheme.shapes.medium
-            ) {
-                Text("Save")
-            }
-        }
-
-//        if (enabled) {
-//            Text(
-//                text = stringResource(R.string.required_fields),
-//                modifier = Modifier.padding(start = dimensionResource(id = R.dimen.padding_medium))
-//            )
-//        }
     }
 }

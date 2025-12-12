@@ -20,6 +20,7 @@
     <string name="no_task_description">No tasks. Tap + to add</string>
     <string name="task_completed">Completed</string>
     <string name="task_todo">To Do</string>
+    <string name="cancel_action">Cancel</string>
 
 
 </resources>
