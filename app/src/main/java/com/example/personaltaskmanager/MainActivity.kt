@@ -17,7 +17,6 @@ import com.example.personaltaskmanager.databinding.ActivityMainBinding
 import com.example.personaltaskmanager.databinding.DialogTaskFormBinding
 import com.example.personaltaskmanager.data.repository.TasksRepository
 
-import com.example.personaltaskmanager.viewmodel.TaskViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,10 +47,6 @@ import com.example.personaltaskmanager.ui.TaskEntryScreen
 
 class MainActivity : ComponentActivity() {
 
-    private lateinit var viewModel: TaskViewModel
-    private lateinit var binding: ActivityMainBinding
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -62,134 +57,8 @@ class MainActivity : ComponentActivity() {
             ) {
                 TaskManagerApp()
             }
-//        binding = ActivityMainBinding.inflate(layoutInflater)
-//        setContentView(binding.root)
-//
-//        setupViewModel()
-//        setupRecyclerView()
-//        setupClickListeners()
-//        observeTasks()
-        }
-
-//    private fun setupViewModel(){
-//        val database = TaskDatabase.getDatabase(this)
-//        val repository = TasksRepository(database.taskDao())
-//
-//        val viewModelFactory = TaskViewModelFactory(repository)
-//        viewModel = ViewModelProvider(this, viewModelFactory)[TaskViewModel::class.java]
-//    }
-//
-//    private fun setupRecyclerView(){
-//        adapter = TaskAdapter(
-//            onItemClick = {task ->
-//                showTaskDialog(task)
-//            },
-//            onLongItemClick = {task ->
-//                showDeleteConfirmation(task)
-//                //viewModel.deleteTask(task)
-//            }
-//        )
-//
-//        binding.rvTasks.layoutManager = LinearLayoutManager(this)
-//        binding.rvTasks.adapter = adapter
-//    }
-//
-//    private fun showDeleteConfirmation(task: Task){
-//        AlertDialog.Builder(this)
-//            .setTitle("Delete Task")
-//            .setMessage("Are you sure you want to delete '${task.title}'?")
-//            .setPositiveButton("Delete"){_,_->
-//                viewModel.deleteTask(task)
-//            }
-//            .setNegativeButton("Cancel", null)
-//            .show()
-//
-//    }
-
-//    private fun observeTasks(){
-//        viewModel.allTasks.observe(this){tasks ->
-//            adapter.updateTasks(tasks)
-//            if(tasks.isEmpty()){
-//                binding.rvTasks.visibility = View.GONE
-//                binding.emptyState.visibility = View.VISIBLE
-//            }else{
-//                binding.emptyState.visibility = View.GONE
-//                binding.rvTasks.visibility = View.VISIBLE
-//            }
-//        }
-//    }
-
-//    private fun setupClickListeners(){
-//        binding.btnAddTask.setOnClickListener {
-//            showTaskDialog()
-//        }
-//    }
-//
-//    private fun showTaskDialog(existingTask: Task? = null){
-//        val dialogBinding = DialogTaskFormBinding.inflate(layoutInflater)
-//        val dialog = AlertDialog.Builder(this)
-//            .setView(dialogBinding.root)
-//            .create()
-//
-//        existingTask?.let { task ->
-//            dialogBinding.etTitle.setText(task.title)
-//            dialogBinding.etDescription.setText(task.description)
-//            dialogBinding.cbCompleted.isChecked = task.isCompleted
-//
-//            when(task.priority){
-//                0 -> dialogBinding.rbLow.isChecked = true
-//                1 -> dialogBinding.rbMedium.isChecked = true
-//                2 -> dialogBinding.rbHigh.isChecked = true
-//            }
-//
-//            dialogBinding.btnSave.text = "Update"
-//        }
-//
-//        dialogBinding.btnCancel.setOnClickListener {
-//          dialog.dismiss()
-//        }
-//        dialogBinding.btnSave.setOnClickListener {
-//            val title = dialogBinding.etTitle.text.toString().trim()
-//            val description = dialogBinding.etDescription.text.toString().trim()
-//            if(title.isEmpty()){
-//                dialogBinding.etTitle.error = "Title is required"
-//                return@setOnClickListener
-//            }
-//            val priority = when(dialogBinding.rgPriority.checkedRadioButtonId){
-//                R.id.rbLow -> 0
-//                R.id.rbMedium -> 1
-//                R.id.rbHigh -> 2
-//                else -> 0
-//            }
-//
-//            val isCompleted = dialogBinding.cbCompleted.isChecked
-//
-//            val task = existingTask?.copy(
-//                title = title,
-//                description = description,
-//                priority = priority,
-//                isCompleted = isCompleted
-//            ) ?: Task(
-//                title = title,
-//                description = description,
-//                priority = priority,
-//                isCompleted = isCompleted
-//            )
-//
-//            if(existingTask != null){
-//                viewModel.updateTask(task)
-//
-//            }else{
-//                viewModel.insertTask(task)
-//            }
-//
-//            dialog.dismiss()
-//        }
-//        dialog.show()
-//    }
-
     }
-
+/*
     @Composable
     fun TaskManagerScreen() {
         Column(
@@ -303,11 +172,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier.padding(top = 8.dp)
             )
         }
+
+ */
     }
 }
-
-//@Preview(showBackground = true)
-//@Composable
-//fun PreviewTaskManagerScreen() {
-//    TaskManagerScreen()
-//}
